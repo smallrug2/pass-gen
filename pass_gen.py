@@ -25,6 +25,8 @@ import secrets
 import string
 import sys
 
+__version__ = "1.1.0"
+
 SYMBOLS = "!@#$%^&*()-_=+[]{};:,.<>?/|~"
 
 # Embedded wordlist (~1000+ common lowercase words) for passphrases.
@@ -90,6 +92,7 @@ def build_parser():
         description="Secure password/passphrase generator using the secrets "
                     "module (never random)."
     )
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--mode", choices=["password", "passphrase"], default="password",
                    help="Output kind (default: %(default)s).")
     p.add_argument("--length", type=int, default=20,
